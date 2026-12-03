@@ -1,0 +1,25 @@
+#Вариант 27
+#Составить программу, в которой функция генерирует четырехзначное число и
+#определяет, есть ли в числе одинаковые цифры.
+
+import random
+
+def generate_number():
+    return random.randint(1000, 9999)
+
+def has_same_digits(n):
+    digits = []          
+    while n > 0:
+        d, n = divmod(n, 10)   
+        if d in digits:        
+            return True
+        digits.append(d)
+    return False
+
+num = generate_number()
+print("Сгенерировано число:", num)
+
+if has_same_digits(num):
+    print("В числе есть одинаковые цифры")
+else:
+    print("Все цифры в числе разные")
